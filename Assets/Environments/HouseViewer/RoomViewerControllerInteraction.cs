@@ -132,8 +132,8 @@ public class RoomViewerControllerInteraction : MonoBehaviour
         m_LeftHand.m_FakeHand = new GameObject("m_FakeHand Left");
         m_RightHand.m_FakeHand = new GameObject("m_FakeHand Right");
 
-        m_LeftHand.m_FakeHand.transform.SetParent(CameraControllerVR.Instance.MainCamera.gameObject.transform);
-        m_RightHand.m_FakeHand.transform.SetParent(CameraControllerVR.Instance.MainCamera.gameObject.transform);
+        m_LeftHand.m_FakeHand.transform.SetParent(CameraControllerVR.Instance.AutoHandPlayerRef.headCamera.gameObject.transform);
+        m_RightHand.m_FakeHand.transform.SetParent(CameraControllerVR.Instance.AutoHandPlayerRef.headCamera.gameObject.transform);
 
         /////////////////////////CameraControllerVR.Instance.SetController(CameraControllerVR.ControllerType.Hand);
         InputManagerVR.Instance.IterateControllers(OnControllerAdded);
@@ -239,11 +239,11 @@ public class RoomViewerControllerInteraction : MonoBehaviour
                 CameraControllerVR.Instance.RigRoot.transform.position = m_InteractionPosition;
                 CameraControllerVR.Instance.RigRoot.transform.SetScale(1f);
 
-                CameraControllerVR.Instance.ToggleBlink(useBlink, () =>
-                {
-                    CameraControllerVR.Instance.RigRoot.transform.SetScale(1f);
-                    CameraControllerVR.Instance.ToggleBlink(false);
-                });
+                ////CameraControllerVR.Instance.ToggleBlink(useBlink, () =>
+                ////{
+                ////    CameraControllerVR.Instance.RigRoot.transform.SetScale(1f);
+                ////    CameraControllerVR.Instance.ToggleBlink(false);
+                ////});
                 break;
             case ControlMode.Demeos:
                 m_InteractionPosition = CameraControllerVR.Instance.RigRoot.transform.position;
